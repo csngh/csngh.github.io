@@ -125,7 +125,7 @@ main,.foot,.nav{position:relative;z-index:1}
 .co-link:hover{color:var(--accent2);border-color:var(--accent2);gap:18px}
 .co-link:hover svg{opacity:1;transform:translate(3px,-3px)}
 .products{position:relative;margin:30px 0 8px}
-.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .product{display:flex;flex-direction:column;gap:12px;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:var(--panel);transition:transform .35s var(--ease),border-color .25s,box-shadow .35s}
 .product:hover{transform:translateY(-4px);border-color:rgba(29,47,92,.45);box-shadow:0 18px 40px -22px rgba(29,47,92,.45)}
 .p-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -139,7 +139,7 @@ main,.foot,.nav{position:relative;z-index:1}
 .links-row{display:flex;flex-wrap:wrap;gap:10px}
 .links-row a{font-size:14px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:all .25s}
 .links-row a:hover{color:var(--text);border-color:var(--accent);background:rgba(29,47,92,.08)}
-.feature-lede{max-width:700px;margin:30px 0 40px;font-size:clamp(18px,1.8vw,23px);line-height:1.5;color:#3b465e;position:relative}
+.feature-lede{margin:30px 0 40px;font-size:clamp(18px,1.8vw,23px);line-height:1.5;color:#3b465e;position:relative}
 .flow-wrap{position:relative;margin-bottom:48px}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
 .flow::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line)}
@@ -427,3 +427,15 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
   .hero-art .c2{top:-3%;right:2%}
   .hero-art .c1{left:2%;bottom:5%}
 }
+
+/* product and project logos */
+.logo{width:56px;height:56px;border-radius:13px;object-fit:contain;flex:none;box-shadow:0 8px 20px -10px rgba(29,47,92,.45)}
+.p-top b{display:inline-flex;align-items:center;gap:12px}
+.logo-sm{width:auto;height:48px;border-radius:0;box-shadow:none}
+/* let the product link drop under the logo and name on narrow screens */
+.p-top{flex-wrap:wrap;align-items:center}
+.p-top em{width:100%}
+.logo-stealth{width:48px;display:grid;place-items:center;border-radius:12px;background:var(--accent)}
+.logo-stealth svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.p-top em{white-space:normal;line-height:1.5}
+

@@ -5,3 +5,6 @@
 .claude/
 .agents/
 .impeccable/
+
+# private: has home address, phone and signature
+assets/cover_letter.pdf
