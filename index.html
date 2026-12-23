@@ -3,24 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chetan Singh | Software Engineer and Product Lead</title>
-<meta name="description" content="Chetan Singh is a software engineer and product lead who builds commercial products from the ground up. CTO and Product Lead at Pinak AI Solutions, with a background in backend systems and applied NLP.">
+<title>Chetan Singh | CTO and Product Lead</title>
+<meta name="description" content="Chetan Singh is CTO and Product Lead at Pinak AI Solutions, and takes ideas from a blank page to commercial products.">
+<link rel="canonical" href="https://csngh.github.io/">
 <meta name="theme-color" content="#f6f8fd">
-<meta property="og:title" content="Chetan Singh | Software Engineer and Product Lead">
-<meta property="og:description" content="Building commercial products from zero. Backend systems, applied NLP, international logistics.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4efe5'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%231d2f5c'%3ECS%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
-<link rel="stylesheet" href="motion.css?v=9">
+<meta property="og:url" content="https://csngh.github.io/">
+<meta property="og:site_name" content="Chetan Singh">
+<meta property="og:title" content="Chetan Singh | CTO and Product Lead">
+<meta property="og:description" content="I take ideas from a blank page to commercial products. I own both the product and the technology.">
+<meta property="og:image" content="https://csngh.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chetan Singh, CTO and product lead">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="assets/portrait-800.webp" imagesrcset="assets/portrait-520.webp 520w, assets/portrait-800.webp 800w, assets/portrait-1159.webp 1159w" imagesizes="(max-width:520px) 90vw, (max-width:1000px) 480px, 600px">
+<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="motion.css?v=38">
 <script>
-document.documentElement.className='js';
-try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('introSeen')){document.documentElement.classList.add('intro-run');setTimeout(function(){var d=document.documentElement;if(d.classList.contains('intro-run')){d.classList.remove('intro-run');dispatchEvent(new Event('introdone'))}},3000)}}catch(e){}
+/* "calm" = no motion: the visitor's system asks for it, or they switched motion off in the footer */
+(function(d){
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
+  try{var m=localStorage.getItem('motion');if(m)calm=m==='off';seen=!!sessionStorage.getItem('introSeen')}catch(e){seen=true}
+  d.className='js'+(calm?' calm':'');
+  if(!calm&&!seen&&!location.hash){
+    d.classList.add('intro-run');
+    setTimeout(function(){if(d.classList.contains('intro-run')){d.classList.remove('intro-run');dispatchEvent(new Event('introdone'))}},3000);
+  }
+})(document.documentElement);
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Chetan Singh","url":"https://csngh.github.io/","image":"https://csngh.github.io/assets/og.jpg","jobTitle":"CTO and Product Lead","worksFor":{"@type":"Organization","name":"Pinak AI Solutions","url":"https://pinakaisolutions.com/"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Otto von Guericke University Magdeburg"},{"@type":"CollegeOrUniversity","name":"Gujarat Technological University"}],"knowsAbout":["Backend systems","Natural language processing","AI product development","Node.js","Python","React"],"sameAs":["https://www.linkedin.com/in/chetansiingh/","https://github.com/csngh","https://topmate.io/chetansingh"]}}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="pops" id="pops" aria-hidden="true"></div>
 
@@ -28,26 +46,27 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
   <a class="brand" href="#top" aria-label="Chetan Singh, home">Chetan Singh<span>.</span></a>
   <nav class="links" id="links" aria-label="Primary">
     <a href="#about">About</a>
-    <a href="#now">Now</a>
-    <a href="#journey">Journey</a>
-    <a href="#work">Work</a>
+    <a href="#help">Focus</a>
+    <a href="#now">Products</a>
     <a href="#personal">Projects</a>
-    <a href="#craft">Craft</a>
-    <a href="#contact" class="btn btn-sm magnetic">Contact</a>
+    <a href="#work">Research</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  <a href="https://topmate.io/chetansingh" class="btn btn-sm nav-book" target="_blank" rel="noopener">Book a session</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
 <!-- HERO -->
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow reveal">Software engineer <b>/</b> Product lead</p>
+    <p class="eyebrow reveal">CTO <b>/</b> Product lead</p>
     <h1 class="name" aria-label="Chetan Singh">
       <span class="line"><span>Chetan</span></span>
       <span class="line"><span><em>Singh</em></span></span>
     </h1>
-    <p class="lede reveal" style="--d:.45s">I take ideas from a blank page to commercial products. Backend systems, NLP, AI-powered product development, and the judgment to know what is worth building.</p>
+    <p class="lede reveal" style="--d:.45s">I take ideas from a blank page to commercial products. I own both the product and the technology, from deciding what to build to keeping it running.</p>
     <div class="cta reveal" style="--d:.6s">
       <a href="https://topmate.io/chetansingh" class="btn magnetic" target="_blank" rel="noopener">Book a session <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
       <a href="#contact" class="btn btn-ghost magnetic">Get in touch</a>
@@ -61,19 +80,19 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
     <div class="ring-wrap"><div class="ring"></div></div>
     <div class="stack">
       <div class="disc"></div>
-      <img src="assets/portrait.png" alt="Portrait of Chetan Singh in a navy blazer" width="1159" height="1090" fetchpriority="high">
+      <img src="assets/portrait-800.webp" srcset="assets/portrait-520.webp 520w, assets/portrait-800.webp 800w, assets/portrait-1159.webp 1159w" sizes="(max-width:520px) 90vw, (max-width:1000px) 480px, 600px" alt="Portrait of Chetan Singh in a navy blazer" width="1159" height="1090" fetchpriority="high">
     </div>
     <div class="chip c1"><i class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 7.5V6a1.8 1.8 0 0 1 1.8-1.8h3.4A1.8 1.8 0 0 1 15.5 6v1.5M3 13h18M10.5 13v1.6h3V13"/></svg></i>CTO, Pinak AI Solutions</div>
     <div class="chip c2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.7v4.3c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.3M21.5 9.5v5.5"/></svg></i>M.Sc. Data and Knowledge Engineering</div>
   </div>
-  <a href="#about" class="scroll" aria-label="Scroll to about"><i></i>Scroll</a>
+  <a href="#about" class="scroll" aria-label="Scroll to the short version"><i></i>Scroll</a>
 </section>
 
 <!-- TICKER -->
 <div class="ticker" aria-hidden="true">
   <div class="track">
-    <span>Python</span><span>Node.js</span><span>JavaScript</span><span>MongoDB</span><span>NLP</span><span>PyTorch</span><span>Transformers</span><span>Microservices</span><span>REST APIs</span><span>Elasticsearch</span><span>AWS</span><span>Product strategy</span>
-    <span>Python</span><span>Node.js</span><span>JavaScript</span><span>MongoDB</span><span>NLP</span><span>PyTorch</span><span>Transformers</span><span>Microservices</span><span>REST APIs</span><span>Elasticsearch</span><span>AWS</span><span>Product strategy</span>
+    <span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#nodedotjs"/></svg>Node.js</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#javascript"/></svg>JavaScript</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#mongodb"/></svg>MongoDB</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#text"/></svg>NLP</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#pytorch"/></svg>PyTorch</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#huggingface"/></svg>Transformers</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#grid"/></svg>Microservices</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#api"/></svg>REST APIs</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#elasticsearch"/></svg>Elasticsearch</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#aws"/></svg>AWS</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#target"/></svg>Product strategy</span>
+    <span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#nodedotjs"/></svg>Node.js</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#javascript"/></svg>JavaScript</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#mongodb"/></svg>MongoDB</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#text"/></svg>NLP</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#pytorch"/></svg>PyTorch</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#huggingface"/></svg>Transformers</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#grid"/></svg>Microservices</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#api"/></svg>REST APIs</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#elasticsearch"/></svg>Elasticsearch</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#aws"/></svg>AWS</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#target"/></svg>Product strategy</span>
   </div>
 </div>
 
@@ -87,17 +106,43 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
       <p class="reveal">What ties it together is a habit. I start from what the customer and the operation actually need, make the technical call that serves it, and keep the result reliable enough to run a business on.</p>
     </div>
     <div class="stats">
-      <div class="stat reveal"><b data-count="9">0</b><span>Years building software, since 2017</span></div>
-      <div class="stat reveal" style="--d:.08s"><b data-count="4">0</b><span>Companies and ventures, most of them early stage</span></div>
-      <div class="stat reveal" style="--d:.16s"><b data-count="2">0</b><span>Degrees, in India and Germany</span></div>
-      <div class="stat reveal" style="--d:.24s"><b data-count="2">0</b><span>Competition prizes before graduating</span></div>
+      <div class="stat reveal"><b data-count="9" data-more="+">9</b><span>Years building software, since 2017</span></div>
+      <div class="stat reveal" style="--d:.08s"><b data-count="6" data-more="+">6</b><span>Years working with AI, starting before ChatGPT</span></div>
+      <div class="stat reveal" style="--d:.16s"><b data-count="60" data-more="+">60</b><span>Countries QuickGlobal delivers to</span></div>
+      <div class="stat reveal" style="--d:.24s"><b data-count="5">5</b><span>Industries: logistics, recruitment, fintech, <bdi class="nb">e-commerce</bdi> and IoT</span></div>
     </div>
+  </div>
+</section>
+
+<!-- WHERE I COME IN -->
+<section class="sec help" id="help">
+  <div class="sec-head reveal"><span class="idx">02</span><h2>Where I come in</h2></div>
+  <p class="sec-lede reveal">I take responsibility for the whole product: what gets built, how it is designed, and how well it runs once customers depend on it.</p>
+  <div class="helps">
+    <article class="help-i reveal">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 2.6-6.5 7-7 .3 4.6-2.2 7-7 7zM12 15c0-3-2-5-6-5.5-.2 3.7 1.9 5.5 6 5.5z"/></svg>
+      <h3>New products, from zero</h3>
+      <p>I decide what is worth building first, set the technical direction, and stay responsible until the product is live.</p>
+      <div class="proof"><span>See it in</span><a class="proof-n" href="#quickglobal">QuickGlobal<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><p>A courier platform built from the ground up and live today.</p></div>
+    </article>
+    <article class="help-i reveal" style="--d:.08s">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11M13 13h4M13 16.5h4"/></svg>
+      <h3>Core business systems</h3>
+      <p>I lead the move from paper, spreadsheets and separate tools to one system, where each role sees the work that belongs to it.</p>
+      <div class="proof"><span>See it in</span><a class="proof-n" href="#quicklook">QuickLook<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><p>Air and sea exports, with a dashboard for each role.</p></div>
+    </article>
+    <article class="help-i reveal" style="--d:.16s">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5l1.700 4.600 4.600 1.700-4.600 1.700-1.700 4.600-1.700-4.600L4.200 9.800l4.600-1.700zM18 14.5l.9 2.300 2.300.9-2.300.9-.9 2.300-.9-2.300-2.300-.9 2.300-.9z"/></svg>
+      <h3>AI inside the product</h3>
+      <p>I choose the steps where AI makes a real difference, such as reading text, answering questions or drafting messages, and make it part of the product.</p>
+      <div class="proof"><span>See it in</span><a class="proof-n" href="#recruitment-engine">Recruitment engine<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><p>Fits outreach to each candidate. Also in <a href="#quickglobal">QuickBuddy</a>, the shipping assistant in QuickGlobal.</p></div>
+    </article>
   </div>
 </section>
 
 <!-- NOW / FEATURED -->
 <section class="sec now" id="now">
-  <div class="sec-head reveal"><span class="idx">02</span><h2>Currently building</h2></div>
+  <div class="sec-head reveal"><span class="idx">03</span><h2>Products I lead</h2></div>
   <article class="feature reveal">
     <div class="feature-top">
       <p class="tag">June 2026 to present &middot; CTO and Product Lead</p>
@@ -107,17 +152,17 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
     <div class="products">
       <h4>Products</h4>
       <div class="product-grid">
-        <a class="product" href="https://quickglobal.in/" target="_blank" rel="noopener">
+        <a class="product" id="quickglobal" href="https://quickglobal.in/" target="_blank" rel="noopener">
           <span class="p-top"><b><img class="logo logo-sm" src="assets/logos/quickglobal.png" alt="" width="128" height="128" loading="lazy">QuickGlobal</b><em>quickglobal.in <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></em></span>
-          <span class="p-desc">International shipping platform. It supports the operation from first dispatch through final delivery, with shipment tracking and clean data flow at every step.</span>
+          <span class="p-desc">International courier booking to 60+ countries. Customers book, pay and track online, agents dispatch in bulk, and an AI assistant called QuickBuddy answers questions.</span>
         </a>
-        <a class="product" href="https://quicklook.in/" target="_blank" rel="noopener">
+        <a class="product" id="quicklook" href="https://quicklook.in/" target="_blank" rel="noopener">
           <span class="p-top"><b><img class="logo logo-sm" src="assets/logos/quicklook.png" alt="" width="128" height="128" loading="lazy">QuickLook</b><em>quicklook.in <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></em></span>
-          <span class="p-desc">Built alongside QuickGlobal. It carries the same dispatch-to-delivery tracking and data flow, so shipment information stays accurate end to end.</span>
+          <span class="p-desc">Freight forwarding for air and sea exports. Shipments, documents, invoices and tracking in one system, with a dashboard for each of five roles.</span>
         </a>
         <a class="product" href="https://pinakaisolutions.com/projects#quickpunch" target="_blank" rel="noopener">
           <span class="p-top"><b><img class="logo logo-sm" src="assets/logos/quickpunch.png" alt="" width="128" height="128" loading="lazy">QuickPunch</b><em>pinakaisolutions.com <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></em></span>
-          <span class="p-desc">Staff attendance system. Employees check in from their own phone with face, location and Wi-Fi verification, and HR gets a dashboard for hours, leave and alerts.</span>
+          <span class="p-desc">Staff attendance from each employee's own phone, checked by face, location and office Wi-Fi. The server makes every decision, so a tampered phone cannot clock in.</span>
         </a>
         <div class="product">
           <span class="p-top"><b><span class="logo logo-sm logo-stealth" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></span>Stealth E&#8209;commerce Startup</b><em>International e-commerce &middot; in development</em></span>
@@ -126,15 +171,15 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
       </div>
     </div>
 
-    <p class="feature-lede">As CTO and Product Lead, I am responsible for the engineering and product direction of the Quick products. For shipping, the objective is a system that is reliable, scalable and ready for commercial use, with every stage of a shipment traceable from dispatch to delivery.</p>
+    <p class="feature-lede">As CTO and Product Lead, I am responsible for the engineering and product direction of the Quick products: what gets built, how it is built, and whether it holds up in daily use.</p>
 
-    <h4 class="flow-label">How a shipment moves through the platform</h4>
+    <h4 class="flow-label">One parcel, from booking to doorstep in QuickGlobal</h4>
     <div class="flow-wrap" id="flowWrap">
-    <ol class="flow" aria-label="Shipment lifecycle">
-      <li><i>01</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>Dispatch</b><span>Shipment enters the system with the data it needs to travel.</span></li>
-      <li><i>02</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><b>Tracking</b><span>Status is captured and surfaced as the shipment moves.</span></li>
-      <li><i>03</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg><b>Data flow</b><span>Information reaches every part of the platform that depends on it.</span></li>
-      <li><i>04</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/></svg><b>Delivery</b><span>The loop closes with a clean, end-to-end record.</span></li>
+    <ol class="flow" aria-label="How QuickGlobal handles a parcel">
+      <li><i>01</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M8 3v3M16 3v3M8 11h8M8 15h5"/></svg><b>Booking</b><span>The customer enters the parcel, gets a price and pays online.</span></li>
+      <li><i>02</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><b>Paperwork</b><span>Identity is checked, then the label and customs invoice are created.</span></li>
+      <li><i>03</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>Dispatch</b><span>Agents send parcels one by one, or in bulk from a spreadsheet.</span></li>
+      <li><i>04</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><b>Tracking</b><span>Customer and staff follow the same live status until delivery.</span></li>
     </ol>
     <div class="flow-plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h16M10 12L6 5h2.5l6 7-6 7H6zM4 12L2.5 9H5l1.8 3-1.8 3H2.5z"/></svg></div>
     </div>
@@ -150,16 +195,115 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
       </div>
       <div>
         <h4>Stack</h4>
-        <div class="chips"><span>Python</span><span>JavaScript</span><span>Node.js</span><span>MongoDB</span></div>
-        <p class="note">The goal is software that is robust, scalable and ready for commercial use.</p>
+        <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#nodedotjs"/></svg>Node.js</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#react"/></svg>React</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#javascript"/></svg>JavaScript</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#mongodb"/></svg>MongoDB</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#mysql"/></svg>MySQL</span></div>
       </div>
     </div>
   </article>
 </section>
 
+<!-- PERSONAL PROJECTS -->
+<section class="sec work" id="personal">
+  <div class="sec-head reveal"><span class="idx">04</span><h2>Personal projects</h2></div>
+  <div class="cards">
+    <article class="card show show-wide night reveal">
+      <div class="show-media"><div class="screen"><img src="assets/shots/cassandra-galaxy.webp?v=2" alt="Cassandra showing memories as a galaxy of glowing, linked stars" width="1280" height="800" loading="lazy"><video data-src="assets/shots/cassandra-orb.mp4?v=3" width="1136" height="710" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
+      <div class="show-copy">
+        <p class="tag">macOS and iPhone &middot; In development</p>
+        <h3><img class="logo" src="assets/logos/cassandra.png" alt="" width="128" height="128" loading="lazy">Project Cassandra</h3>
+        <p>A voice-first AI companion that lives in the Mac menu bar. Say her name and talk: she remembers what you tell her, finds what you need and works your Mac. The idea is full privacy: she is being built to run on local AI models, so your voice, your memories and her answers stay on your Mac.</p>
+        <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#apple"/></svg>macOS</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>iPhone</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#mic"/></svg>Voice AI</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>Local models</span></div>
+        <a class="more" href="https://github.com/csngh/project-cassandra" target="_blank" rel="noopener">View project <span class="vh">for Project Cassandra</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+    </article>
+    <article class="card show show-half reveal">
+      <div class="show-media"><img class="shot" src="assets/shots/macguard-apps.webp" alt="The MacGuard window listing Notes, Mail and Photos as always locked" width="1100" height="689" loading="lazy"><video data-src="assets/shots/macguard-locks.mp4" width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="show-copy">
+        <p class="tag">macOS &middot; In development</p>
+        <h3><img class="logo" src="assets/logos/macguard.png" alt="" width="128" height="128" loading="lazy">The MacGuard</h3>
+        <p>Locks apps, files, folders and websites on a Mac behind Touch ID or a password. Protected items are encrypted on the device, with no account and no server.</p>
+        <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#apple"/></svg>macOS</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#finger"/></svg>Touch ID</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>Encryption</span></div>
+        <a class="more" href="https://github.com/csngh/themacguard-app" target="_blank" rel="noopener">View project <span class="vh">for The MacGuard</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+    </article>
+    <article class="card show show-half reveal">
+      <div class="show-media"><div class="phones"><img src="assets/shots/gallerydl-android-home.webp" alt="Gallery DL home screen with links downloading" width="420" height="933" loading="lazy"><img src="assets/shots/gallerydl-android-library.webp" alt="Gallery DL library of downloaded folders" width="420" height="933" loading="lazy"><img src="assets/shots/gallerydl-ios-library.webp" alt="The same library on iPhone" width="420" height="914" loading="lazy"></div><video data-src="assets/shots/gallerydl-story.mp4" width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="show-copy">
+        <p class="tag">Android, iPhone and TV &middot; 2026</p>
+        <h3><img class="logo" src="assets/logos/gallerydl.png" alt="" width="128" height="128" loading="lazy">Gallery DL App</h3>
+        <p>A native download manager for gallery-dl. The tool runs inside the app, so there is no server or account. Paste a link, press Start, and browse the result.</p>
+        <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#kotlin"/></svg>Kotlin</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#swift"/></svg>Swift</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Embedded Python</span></div>
+        <a class="more" href="https://github.com/csngh/gallery-dl-app" target="_blank" rel="noopener">View repository <span class="vh">for Gallery DL App</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+    </article>
+    <article class="card show show-wide flip reveal">
+      <div class="show-media"><div class="screen"><img src="assets/shots/bliss-home.webp" alt="Bliss Launcher home screen: a mountain at sunset behind a dock of apps" width="1280" height="720" loading="lazy"><video data-src="assets/shots/bliss-live.mp4?v=2" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
+      <div class="show-copy">
+        <p class="tag">Android TV &middot; 2026</p>
+        <h3><img class="logo" src="assets/logos/bliss.png" alt="" width="128" height="128" loading="lazy">Bliss Launcher</h3>
+        <p>A calm home screen for projectors and Android TV, with a living wallpaper. It is made to be used from the couch with nothing but a remote, and is light enough to run on 1 GB of RAM.</p>
+        <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#kotlin"/></svg>Kotlin</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#tv"/></svg>Android TV</span></div>
+        <a class="more" href="https://github.com/csngh/bliss-tv-launcher" target="_blank" rel="noopener">View repository <span class="vh">for Bliss Launcher</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+    </article>
+    <article class="card wide reveal">
+      <p class="tag">GitHub</p>
+      <h3>Explore more on my GitHub</h3>
+      <p>Smaller experiments, machine learning notebooks and older Android work live in the rest of my repositories.</p>
+      <a class="more" href="https://github.com/csngh?tab=repositories" target="_blank" rel="noopener">All repositories <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </article>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="sec work" id="work">
+  <div class="sec-head reveal"><span class="idx">05</span><h2>Research work</h2></div>
+  <div class="cards">
+    <article class="card big reveal" id="recruitment-engine">
+      <p class="tag">Psychological AI &middot; 2021 to 2025</p>
+      <h3>Recruitment campaign engine</h3>
+      <p>Headhunters use it to run a whole outreach campaign, from the first message to the close. It profiles how each candidate communicates and shapes the conversation to fit.</p>
+      <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#nodedotjs"/></svg>Node.js</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#mongodb"/></svg>MongoDB</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#text"/></svg>NLP</span></div>
+    </article>
+
+    <article class="card big reveal" style="--d:.08s">
+      <p class="tag">Master's thesis &middot; 2020 to 2021</p>
+      <h3>Steering text generation with GPT-2</h3>
+      <p>Research into guiding a language model so the output follows chosen keywords, style and tone. Built for real uses such as marketing copy, stories and product reviews, and evaluated with explainability methods.</p>
+      <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>GPT-2</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#pytorch"/></svg>PyTorch</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#eye"/></svg>Explainability</span></div>
+    </article>
+
+    <article class="card wide lab-card reveal">
+      <div class="lab-copy">
+        <p class="tag">Research &middot; 2020</p>
+        <h3>Explaining black-box models</h3>
+        <p class="lab-lead">A chart can be correct and still lead you to the wrong decision. Watch what this one hides.</p>
+        <p>AI models are often explained with charts like it. When the chart hides something, so does the explanation, and people trust the model for the wrong reasons. This joint research project tested when that happens.</p>
+        <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#scikitlearn"/></svg>scikit-learn</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#eye"/></svg>Explainability</span></div>
+        <a class="more" href="https://github.com/csngh/interpretable-ml-tests" target="_blank" rel="noopener">View repository <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+      <figure class="lab-demo" id="demo">
+        <div class="lab-nav"><div class="lab-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button type="button" id="demoPrev" aria-label="Previous scene"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="demoNext" aria-label="Next scene"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <figcaption id="demoText"><b id="demoAsk"></b><span id="demoSay"></span></figcaption>
+        <p class="lab-read" aria-hidden="true"><span>Average change in sales</span><output id="demoV">0%</output></p>
+        <svg viewBox="0 0 520 300" role="img" aria-label="Animated chart with example data. On average, a discount does not change sales. Behind that average, half of the customers buy more and half buy less, so they cancel out. Offered only to the half that buys more, the same discount raises average sales by 20%."><g class="grid"></g><g class="ice"></g><path class="pdp"/><g class="who"><text x="500" y="22" text-anchor="end">Bargain hunters</text><text class="down" x="500" y="266" text-anchor="end">Premium buyers</text></g><g class="axis"><text x="34" y="292">Full price</text><text x="508" y="292" text-anchor="end">Big discount</text><text x="14" y="143" transform="rotate(-90 14 143)" text-anchor="middle">Sales</text></g></svg>
+        <div class="key" aria-hidden="true"><span><i class="avg"></i>Average of 24 customers (example data)</span></div>
+      </figure>
+    </article>
+
+    <article class="card wide earlier reveal">
+      <h3>Earlier work</h3>
+      <ul>
+        <li><b>EU legal text classification</b><span>Sorting EU laws by topic with Naive Bayes and neural networks, 2019</span><a href="https://github.com/csngh/eurlex-multi-label-classification" target="_blank" rel="noopener">Repository <span class="vh">for EU legal text classification</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><b>Spotting malicious activity</b><span>Finding suspicious user behaviour on a system with machine learning, 2018 to 2019</span><a href="https://github.com/csngh/machine-learning-cyber-sec" target="_blank" rel="noopener">Repository <span class="vh">for Spotting malicious activity</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><b>Home automation by hand gestures</b><span>Particle Photon and Raspberry Pi, with Android and web apps, 2016 to 2017</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
 <!-- JOURNEY -->
 <section class="sec journey" id="journey">
-  <div class="sec-head reveal"><span class="idx">03</span><h2>The journey</h2></div>
+  <div class="sec-head reveal"><span class="idx">06</span><h2>The journey</h2></div>
   <div class="timeline" id="timeline">
     <div class="rail"><div class="fill" id="fill"></div></div>
     <div class="clock" id="clock" aria-hidden="true">
@@ -174,25 +318,25 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
     </div>
 
     <article class="t-item reveal">
-      <time>2026 <i>to now</i></time>
+      <time datetime="2026-06">2026 <i>to now</i></time>
       <div class="t-body">
         <h3>CTO and Product Lead</h3>
         <p class="org">Pinak AI Solutions &middot; Part-time, remote</p>
-        <p>Leading engineering and product for an international shipping platform, with commercial scalability as the standing requirement.</p>
+        <p>Leading engineering and product for platforms in shipping, freight and staff attendance, and building an international e-commerce product.</p>
       </div>
     </article>
 
     <article class="t-item reveal">
-      <time>2025 <i>to 2026</i></time>
+      <time datetime="2025">2025 <i>to 2026</i></time>
       <div class="t-body">
         <h3>Founder, Financial Strategist</h3>
         <p class="org">Stealth fintech venture &middot; Berlin, remote</p>
-        <p>Started an early-stage fintech company and worked on its financial strategy and first steps in business development.</p>
+        <p>Started an early-stage fintech venture. Worked on market research, automated trading systems, its financial strategy and first steps in business development.</p>
       </div>
     </article>
 
     <article class="t-item reveal">
-      <time>2021 <i>to 2025</i></time>
+      <time datetime="2021">2021 <i>to 2025</i></time>
       <div class="t-body">
         <h3>Data Scientist and Backend Developer</h3>
         <p class="org">100 Worte Sprachanalyse / Psychological AI &middot; Heilbronn, Germany</p>
@@ -205,7 +349,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
     </article>
 
     <article class="t-item reveal">
-      <time>2020 <i>to 2021</i></time>
+      <time datetime="2020">2020 <i>to 2021</i></time>
       <div class="t-body">
         <h3>Data Science Intern and Thesis Researcher</h3>
         <p class="org">Psychological AI &middot; Heilbronn, Germany</p>
@@ -214,7 +358,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
     </article>
 
     <article class="t-item reveal">
-      <time>2017 <i>to 2018</i></time>
+      <time datetime="2017">2017 <i>to 2018</i></time>
       <div class="t-body">
         <h3>Junior Software Developer</h3>
         <p class="org">Alteration Innotech &middot; Pune, India</p>
@@ -224,145 +368,30 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
   </div>
 </section>
 
-<!-- WORK -->
-<section class="sec work" id="work">
-  <div class="sec-head reveal"><span class="idx">04</span><h2>Selected work</h2></div>
-  <div class="cards">
-    <article class="card big reveal">
-      <p class="tag">Psychological AI &middot; 2021 to 2025</p>
-      <h3>Recruitment campaign engine</h3>
-      <p>A product that runs outreach campaigns for headhunters, from the first message through to the close. It uses automated LinkedIn messaging and a psychological profile of each candidate to shape the conversation.</p>
-      <div class="chips"><span>Node.js</span><span>MongoDB</span><span>Python</span><span>NLP</span></div>
-    </article>
-
-    <article class="card big reveal" style="--d:.08s">
-      <p class="tag">Master's thesis &middot; 2020 to 2021</p>
-      <h3>Steering text generation with GPT-2</h3>
-      <p>Research into guiding a language model so the output follows chosen keywords, style and tone. Built for real uses such as marketing copy, stories and product reviews, and evaluated with explainability methods.</p>
-      <div class="chips"><span>GPT-2</span><span>PyTorch</span><span>Explainability</span></div>
-    </article>
-
-    <article class="card reveal">
-      <p class="tag">2020</p>
-      <h3>Explaining black-box models</h3>
-      <p>A pipeline on synthetic data to see how partial dependence and ICE plots behave when features interact.</p>
-      <div class="chips"><span>Python</span><span>scikit-learn</span></div>
-      <a class="more" href="https://github.com/csngh/interpretable_ml_tests" target="_blank" rel="noopener">View repository <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </article>
-
-    <article class="card reveal" style="--d:.08s">
-      <p class="tag">2019</p>
-      <h3>EU legal text classification</h3>
-      <p>Text analytics on a slice of the EURLEX corpus, tackling heavily imbalanced classes with Naive Bayes and neural networks.</p>
-      <div class="chips"><span>TensorFlow</span><span>NLTK</span><span>Imblearn</span></div>
-      <a class="more" href="https://github.com/csngh/eurlex-multi-label-classification" target="_blank" rel="noopener">View repository <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </article>
-
-    <article class="card reveal" style="--d:.16s">
-      <p class="tag">2018 to 2019</p>
-      <h3>Spotting malicious activity</h3>
-      <p>A machine learning pipeline that finds patterns in user activity on a system and flags the malicious ones.</p>
-      <div class="chips"><span>R</span><span>Random Forests</span><span>Neural nets</span></div>
-      <a class="more" href="https://github.com/csngh/machine-learning-cyber-sec" target="_blank" rel="noopener">View repository <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </article>
-
-    <article class="card wide reveal">
-      <p class="tag">Bachelor's project &middot; 2016 to 2017</p>
-      <h3>Home automation controlled by hand gestures</h3>
-      <p>An IoT system you operate by moving your hand. Particle Photon and Raspberry Pi hardware, with Android and web apps on top.</p>
-      <div class="chips"><span>Particle Photon</span><span>Raspberry Pi</span><span>Python</span><span>PHP</span><span>Android</span></div>
-    </article>
-  </div>
-</section>
-
-<!-- PERSONAL PROJECTS -->
-<section class="sec work" id="personal">
-  <div class="sec-head reveal"><span class="idx">05</span><h2>Personal projects</h2></div>
-  <div class="cards">
-    <article class="card big reveal">
-      <p class="tag">macOS and iPhone &middot; In development</p>
-      <img class="logo" src="assets/logos/cassandra.png" alt="" width="128" height="128" loading="lazy">
-      <h3>Project Cassandra</h3>
-      <p>A voice-first AI companion that lives in the Mac menu bar. Say her name and talk: she remembers what you tell her, finds what you need and works your Mac, while everything she knows stays as files you own.</p>
-      <div class="chips"><span>macOS</span><span>iPhone</span><span>Voice AI</span></div>
-      <a class="more" href="https://github.com/csngh/project-cassandra" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </article>
-    <article class="card big reveal" style="--d:0.08s">
-      <p class="tag">macOS &middot; In development</p>
-      <img class="logo" src="assets/logos/macguard.png" alt="" width="128" height="128" loading="lazy">
-      <h3>The MacGuard</h3>
-      <p>A menu bar app that locks apps, files, folders and websites on a Mac behind Touch ID or a password. Protected items are encrypted on the device, with no account and no server.</p>
-      <div class="chips"><span>macOS</span><span>Touch ID</span><span>Encryption</span></div>
-      <a class="more" href="https://github.com/csngh/themacguard-app" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </article>
-    <article class="card big reveal">
-      <p class="tag">Android, iPhone and TV &middot; 2026</p>
-      <img class="logo" src="assets/logos/gallerydl.png" alt="" width="128" height="128" loading="lazy">
-      <h3>Gallery DL App</h3>
-      <p>A native download manager for gallery-dl on Android, Android TV and iPhone. The tool runs inside the app, so there is no server or account. Paste a link, press Start, and browse the result with live video previews.</p>
-      <div class="chips"><span>Kotlin</span><span>Swift</span><span>Embedded Python</span></div>
-      <a class="more" href="https://github.com/csngh/gallery-dl-app" target="_blank" rel="noopener">View repository <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </article>
-    <article class="card big reveal" style="--d:0.08s">
-      <p class="tag">Android TV &middot; 2026</p>
-      <img class="logo" src="assets/logos/bliss.png" alt="" width="128" height="128" loading="lazy">
-      <h3>Bliss Launcher</h3>
-      <p>A calm home screen for projectors and Android TV, made to be used from the couch with nothing but a remote. Light enough to run on 1 GB of RAM.</p>
-      <div class="chips"><span>Kotlin</span><span>Android TV</span></div>
-      <a class="more" href="https://github.com/csngh/bliss-tv-launcher" target="_blank" rel="noopener">View repository <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </article>
-    <article class="card wide reveal">
-      <p class="tag">GitHub</p>
-      <h3>Explore more on my GitHub</h3>
-      <p>Smaller experiments, machine learning notebooks and older Android work live in the rest of my repositories.</p>
-      <a class="more" href="https://github.com/csngh?tab=repositories" target="_blank" rel="noopener">All repositories <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </article>
-  </div>
-</section>
-
 <!-- CRAFT -->
 <section class="sec craft" id="craft">
-  <div class="sec-head reveal"><span class="idx">06</span><h2>Craft and toolkit</h2></div>
+  <div class="sec-head reveal"><span class="idx">07</span><h2>Toolkit and background</h2></div>
   <div class="skills">
-    <div class="skill reveal"><h4>Backend and systems</h4><div class="chips"><span>Node.js</span><span>MERN</span><span>REST APIs</span><span>Microservices</span><span>API integrations</span><span>AWS</span></div></div>
-    <div class="skill reveal" style="--d:.06s"><h4>Languages</h4><div class="chips"><span>Python</span><span>JavaScript</span><span>Java</span><span>C++</span><span>R</span><span>PHP</span></div></div>
-    <div class="skill reveal" style="--d:.12s"><h4>Language AI</h4><div class="chips"><span>NLP</span><span>BERT</span><span>GPT-2</span><span>LSTM</span><span>Fine-tuning</span><span>spaCy</span><span>Transformers</span><span>Text generation</span></div></div>
-    <div class="skill reveal" style="--d:.18s"><h4>Machine learning</h4><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>Pandas</span><span>NumPy</span><span>Explainability</span></div></div>
-    <div class="skill reveal" style="--d:.24s"><h4>Data and search</h4><div class="chips"><span>MongoDB</span><span>MySQL</span><span>Elasticsearch</span></div></div>
-    <div class="skill reveal" style="--d:.3s"><h4>Delivery</h4><div class="chips"><span>Git</span><span>GitLab</span><span>Jenkins</span><span>Linux</span><span>Jupyter</span></div></div>
+    <div class="skill reveal"><h3 class="lab">Backend and systems</h3><div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#nodedotjs"/></svg>Node.js</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#react"/></svg>MERN</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#api"/></svg>REST APIs</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#grid"/></svg>Microservices</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#link"/></svg>API integrations</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#aws"/></svg>AWS</span></div></div>
+    <div class="skill reveal" style="--d:.06s"><h3 class="lab">Languages</h3><div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#javascript"/></svg>JavaScript</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#java"/></svg>Java</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#cplusplus"/></svg>C++</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#r"/></svg>R</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#php"/></svg>PHP</span></div></div>
+    <div class="skill reveal" style="--d:.12s"><h3 class="lab">Language AI</h3><div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#text"/></svg>NLP</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>BERT</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>GPT-2</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>LSTM</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#tune"/></svg>Fine-tuning</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#spacy"/></svg>spaCy</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#huggingface"/></svg>Transformers</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#type"/></svg>Text generation</span></div></div>
+    <div class="skill reveal" style="--d:.18s"><h3 class="lab">Machine learning</h3><div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#pytorch"/></svg>PyTorch</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#tensorflow"/></svg>TensorFlow</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#scikitlearn"/></svg>scikit-learn</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#pandas"/></svg>Pandas</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#numpy"/></svg>NumPy</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#eye"/></svg>Explainability</span></div></div>
+    <div class="skill reveal" style="--d:.24s"><h3 class="lab">Data and search</h3><div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#mongodb"/></svg>MongoDB</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#mysql"/></svg>MySQL</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#elasticsearch"/></svg>Elasticsearch</span></div></div>
+    <div class="skill reveal" style="--d:.3s"><h3 class="lab">Delivery</h3><div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#git"/></svg>Git</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#gitlab"/></svg>GitLab</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#jenkins"/></svg>Jenkins</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#linux"/></svg>Linux</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#jupyter"/></svg>Jupyter</span></div></div>
   </div>
-
-  <div class="duo">
+  <div class="trio quad">
     <div class="panel reveal">
-      <h4>How I work</h4>
-      <ul class="ticks">
-        <li>Technical thinking and managerial thinking in the same head</li>
-        <li>Clear technical documentation, so others can build on the work</li>
-        <li>Plain communication between engineers, customers and operators</li>
-        <li>Analytical habits: question the data, test the assumption</li>
-      </ul>
-    </div>
-    <div class="panel reveal" style="--d:.1s">
-      <h4>Recognition</h4>
-      <ul class="awards">
-        <li><b>First prize</b><span>Code-o-Mania coding competition, Dr. Jivraj Mehta Institute of Technology, 2015</span></li>
-        <li><b>Second prize</b><span>Scientific paper presentation, Dr. Jivraj Mehta Institute of Technology, 2014</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION / LANGUAGES / BEYOND -->
-<section class="sec edu" id="foundation">
-  <div class="sec-head reveal"><span class="idx">07</span><h2>Foundations</h2></div>
-  <div class="trio">
-    <div class="panel reveal">
-      <h4>Education</h4>
+      <h3 class="lab">Education</h3>
       <div class="edu-item"><b>M.Sc. Data and Knowledge Engineering</b><span>Otto von Guericke University Magdeburg, Germany</span><i>2018 to 2022</i></div>
       <div class="edu-item"><b>B.E. Computer Science and Engineering</b><span>Gujarat Technological University, India</span><i>2013 to 2017</i></div>
     </div>
+    <div class="panel reveal" style="--d:.06s">
+      <h3 class="lab">Recognition</h3>
+      <div class="edu-item"><b>First prize, Code-o-Mania</b><span>Coding competition, Dr. Jivraj Mehta Institute of Technology</span><i>2015</i></div>
+      <div class="edu-item"><b>Second prize, paper presentation</b><span>Scientific paper, Dr. Jivraj Mehta Institute of Technology</span><i>2014</i></div>
+    </div>
     <div class="panel reveal" style="--d:.08s">
-      <h4>Languages</h4>
+      <h3 class="lab">Languages</h3>
       <ul class="lang">
         <li><b>English</b><span>Professional</span></li>
         <li><b>Hindi</b><span>Native</span></li>
@@ -371,7 +400,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
       </ul>
     </div>
     <div class="panel reveal" style="--d:.16s">
-      <h4>Outside work</h4>
+      <h3 class="lab">Outside work</h3>
       <p class="beyond">I keep building software for fun, usually to solve a small problem I ran into. When I am away from the keyboard I read, run, meditate, make music and vlog.</p>
     </div>
   </div>
@@ -380,14 +409,15 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="contact-in">
-    <p class="eyebrow reveal">Let's talk</p>
-    <h2 class="reveal">Have something that needs to exist?</h2>
-    <p class="reveal">I work with founders and teams on backend architecture, NLP and AI-powered product development. Book a session to talk through what you are building.</p>
-    <a class="mail magnetic reveal" href="mailto:singhchetan9924@gmail.com">singhchetan9924@gmail.com</a>
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal">Let's talk</h2>
+    <p class="reveal">If you are starting a company or running one, I would like to hear what you are working on. We can talk about product, technology and where AI fits.</p>
+    <div class="cta reveal"><a href="https://topmate.io/chetansingh" class="btn btn-light magnetic" target="_blank" rel="noopener">Book a session <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+    <p class="or reveal">or write to me directly</p>
+    <div class="mail-row reveal"><a class="mail" href="mailto:singhchetan9924@gmail.com">singhchetan9924@gmail.com</a><button class="copy" id="copy" type="button">Copy</button></div>
     <div class="socials reveal">
       <a href="https://www.linkedin.com/in/chetansiingh/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/csngh/" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://topmate.io/chetansingh" target="_blank" rel="noopener">Book on Topmate</a>
     </div>
   </div>
 </section>
@@ -395,10 +425,11 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 
 <footer class="foot">
   <span>&copy; <span id="yr">2026</span> Chetan Singh</span>
+  <button class="motion-t" id="motionT" type="button" aria-pressed="true" hidden>Motion <b>on</b></button>
   <a href="#top">Back to top &uarr;</a>
 </footer>
 
-<script src="motion.js?v=9"></script>
-<script src="main.js?v=9"></script>
+<script src="motion.js?v=38"></script>
+<script src="main.js?v=38"></script>
 </body>
 </html>

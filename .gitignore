@@ -8,3 +8,23 @@
 
 # private: has home address, phone and signature
 assets/cover_letter.pdf
+
+# working notes, not part of the website
+session.md
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# dependencies, caches and build output
+node_modules/
+__pycache__/
+.cache/
+dist/
+build/

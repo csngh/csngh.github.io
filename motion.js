@@ -1,13 +1,15 @@
 // Motion layer: intro, hero particle field, split text, scroll-linked parallax,
-// velocity ticker, 3D card tilt, custom cursor. Skipped entirely for reduced-motion users.
+// velocity ticker, 3D card tilt, custom cursor. Skipped entirely when the page is "calm" (see the head of index.html).
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const root = document.documentElement;
+  if (root.classList.contains('calm')) return;
   root.classList.add('motion');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fine = matchMedia('(pointer: fine)').matches;
   const small = innerWidth < 760;
+  // lighter drawing for older or low-power devices, and for Safari, whose canvas is slower
+  const LOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#%&';
 
@@ -49,10 +51,10 @@
     cv.setAttribute('aria-hidden', 'true');
     hero.prepend(cv);
     const ctx = cv.getContext('2d');
-    const N = small ? 40 : 95, LINK = small ? 110 : 140;
+    const N = small ? 36 : LOW ? 60 : 90, LINK = small ? 110 : 140;
     let W = 0, H = 0, pts = [], mx = -1e4, my = -1e4, visible = true, running = false;
     const size = () => {
-      const dpr = Math.min(2, devicePixelRatio || 1);
+      const dpr = Math.min(LOW ? 1 : 1.5, devicePixelRatio || 1);
       W = hero.offsetWidth; H = hero.offsetHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -66,11 +68,16 @@
     };
     size(); seed();
     let rt;
-    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); seed(); }, 150); });
+    // phones fire resize whenever the address bar moves, so only a real change of width reseeds the field
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (hero.offsetWidth !== W) { size(); seed(); } }, 150); });
     hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
     hero.addEventListener('pointerleave', () => { mx = my = -1e4; });
-    const draw = () => {
+    const BANDS = 6, bands = Array.from({ length: BANDS }, () => []);
+    let last = 0;
+    const draw = now => {
       if (!visible) { running = false; return; }
+      if (LOW && now - last < 32) { requestAnimationFrame(draw); return; }
+      last = now;
       ctx.clearRect(0, 0, W, H);
       for (const p of pts) {
         const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
@@ -85,9 +92,7 @@
         for (let j = i + 1; j < pts.length; j++) {
           const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
           if (d2 > LINK * LINK) continue;
-          ctx.strokeStyle = `rgba(45,74,138,${(1 - Math.sqrt(d2) / LINK) * 0.32})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          bands[(1 - Math.sqrt(d2) / LINK) * BANDS | 0].push(a.x, a.y, b.x, b.y);
         }
         const dx = a.x - mx, dy = a.y - my, d = Math.sqrt(dx * dx + dy * dy);
         if (d < 200) {
@@ -97,6 +102,16 @@
         ctx.fillStyle = d < 200 ? 'rgba(63,99,184,.9)' : 'rgba(29,47,92,.5)';
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
       }
+      // links are grouped by strength and stroked a group at a time, instead of one by one
+      ctx.lineWidth = 1;
+      bands.forEach((l, i) => {
+        if (!l.length) return;
+        ctx.strokeStyle = `rgba(45,74,138,${(i + 0.5) / BANDS * 0.32})`;
+        ctx.beginPath();
+        for (let n = 0; n < l.length; n += 4) { ctx.moveTo(l[n], l[n + 1]); ctx.lineTo(l[n + 2], l[n + 3]); }
+        ctx.stroke();
+        l.length = 0;
+      });
       requestAnimationFrame(draw);
     };
     new IntersectionObserver(([e]) => {
@@ -180,7 +195,7 @@
   }).filter(Boolean);
 
   // cards that rise in 3D and tilt
-  $$('.card, .skill, .panel').forEach(c => c.classList.add('tiltable'));
+  $$('.card, .skill, .panel, .help-i').forEach(c => c.classList.add('tiltable'));
 
   // staggered children
   $$('.chips').forEach(c => $$('span', c).forEach((s, i) => s.style.setProperty('--i', i)));
@@ -207,32 +222,40 @@
     const mq = document.createElement('div');
     mq.className = 'c-marq';
     mq.setAttribute('aria-hidden', 'true');
-    const phrase = 'Let’s build something · ';
+    const phrase = 'Product, technology, AI · ';
     mq.innerHTML = `<span>${phrase.repeat(4)}</span><span>${phrase.repeat(4)}</span>`;
     contact.prepend(bl, mq);
   }
 
-  // one scroll loop: hero parallax, ghost drift, ticker velocity
-  let lastY = scrollY, vel = 0, dir = 1;
+  // scroll loop: runs only while the page moves or the ticker settles, and writes each value
+  // on the element that uses it, so the browser never restyles the whole page
+  let lastY = scrollY, vel = 0, dir = 1, seen = null, ticking = false;
   const frame = () => {
     const y = scrollY;
     vel += (y - lastY - vel) * 0.18;
     lastY = y;
-    if (hero) root.style.setProperty('--hp', clamp(y / (hero.offsetHeight || 1), 0, 1).toFixed(4));
-    for (const { sec, g } of ghosts) {
-      const r = sec.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) continue;
-      const p = (innerHeight - r.top) / (innerHeight + r.height);
-      g.style.transform = `translate3d(${((0.2 - p * 0.55) * 100).toFixed(2)}vw,0,0)`;
+    if (y !== seen) {
+      seen = y;
+      if (hero) hero.style.setProperty('--hp', clamp(y / (hero.offsetHeight || 1), 0, 1).toFixed(4));
+      for (const { sec, g } of ghosts) {
+        const r = sec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) continue;
+        const p = (innerHeight - r.top) / (innerHeight + r.height);
+        g.style.transform = `translate3d(${((0.2 - p * 0.55) * 100).toFixed(2)}vw,0,0)`;
+      }
     }
     if (tickAnim) {
       if (Math.abs(vel) > 0.6) dir = vel > 0 ? 1 : -1;
       tickAnim.playbackRate = dir * (1 + Math.min(7, Math.abs(vel) * 0.3));
       skewer.style.transform = `skewX(${clamp(-vel * 0.2, -12, 12).toFixed(2)}deg)`;
     }
-    requestAnimationFrame(frame);
+    if (Math.abs(vel) > 0.05) return requestAnimationFrame(frame);
+    ticking = false; vel = 0;
   };
-  requestAnimationFrame(frame);
+  const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', () => { seen = null; kick(); });
+  kick();
 
   // the email scrambles on hover; @ and dots hold still so it stays readable
   const mail = $('.mail');
@@ -260,9 +283,11 @@
     c.addEventListener('pointerenter', () => c.classList.add('tilting'));
     c.addEventListener('pointermove', e => {
       if (!c.classList.contains('in')) return;
+      if (e.target.closest('input')) return;
       const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      c.style.setProperty('--rx', (-py * 9).toFixed(2) + 'deg');
-      c.style.setProperty('--ry', (px * 11).toFixed(2) + 'deg');
+      const soft = Math.min(1, 460 / r.width); // wide cards turn less, so their far edge does not swing
+      c.style.setProperty('--rx', (-py * 9 * soft).toFixed(2) + 'deg');
+      c.style.setProperty('--ry', (px * 11 * soft).toFixed(2) + 'deg');
     });
     c.addEventListener('pointerleave', () => {
       c.classList.remove('tilting');
@@ -278,24 +303,26 @@
   ring.innerHTML = '<i></i>';
   document.body.append(dot, ring);
   root.classList.add('has-cursor', 'cur-off');
-  let cx = innerWidth / 2, cy = innerHeight / 2, rx = cx, ry = cy;
+  let cx = innerWidth / 2, cy = innerHeight / 2, rx = cx, ry = cy, following = false;
   addEventListener('pointermove', e => {
     cx = e.clientX; cy = e.clientY;
     dot.style.transform = `translate3d(${cx}px,${cy}px,0)`;
     root.classList.remove('cur-off');
+    if (!following) { following = true; requestAnimationFrame(follow); }
   }, { passive: true });
   document.addEventListener('pointerleave', () => root.classList.add('cur-off'));
   document.addEventListener('pointerover', e => {
-    const t = e.target.closest('a,button,.tiltable,.product,.chips span');
+    const t = e.target.closest('a,button,input,.tiltable,.product,.chips span');
     ring.classList.toggle('hot', !!t);
     ring.classList.toggle('big', !!(t && t.matches('.tiltable,.product')));
   });
   addEventListener('pointerdown', () => ring.classList.add('press'));
   addEventListener('pointerup', () => ring.classList.remove('press'));
-  const follow = () => {
+  // the ring eases after the pointer and stops once it has caught up
+  function follow() {
     rx += (cx - rx) * 0.2; ry += (cy - ry) * 0.2;
     ring.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;
-    requestAnimationFrame(follow);
-  };
-  requestAnimationFrame(follow);
+    following = Math.abs(cx - rx) + Math.abs(cy - ry) > 0.3;
+    if (following) requestAnimationFrame(follow);
+  }
 })();
