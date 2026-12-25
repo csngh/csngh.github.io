@@ -579,6 +579,13 @@ main:focus{outline:none}
   *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
 .flip .screen img,.flip .screen video{object-position:left center}
+.flip .screen.mid img,.flip .screen.mid video{object-position:center}
+/* full: the picture column is 16:9 at card height, so a TV screen shows without being cut */
+.full .screen{width:100%;min-height:100%;height:auto;aspect-ratio:16/9}
+@media(min-width:1241px){.show-wide.flip.full{grid-template-columns:457fr 839fr}}
+@media(min-width:1241px) and (max-width:1439px){.full .show-copy{padding:28px 32px;gap:11px}.card.full p:not(.tag){font-size:14.5px;line-height:1.5}}
+@media(max-width:1240px){.show-wide.flip.full{grid-template-columns:1fr}.full .show-media{order:0}.full .screen{min-height:0}.full .show-copy{padding:32px 36px 36px}}
+@media(max-width:760px){.full .show-copy{padding:24px 24px 28px}}
 .menu-open .nav{background:#f8faff!important}
 .no-js .nav{position:absolute}
 .no-js .copy{display:none}

@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="assets/portrait-800.webp" imagesrcset="assets/portrait-520.webp 520w, assets/portrait-800.webp 800w, assets/portrait-1159.webp 1159w" imagesizes="(max-width:520px) 90vw, (max-width:1000px) 480px, 600px">
-<link rel="stylesheet" href="style.css?v=38">
-<link rel="stylesheet" href="motion.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="motion.css?v=40">
 <script>
 /* "calm" = no motion: the visitor's system asks for it, or they switched motion off in the footer */
 (function(d){
@@ -215,6 +215,16 @@
         <a class="more" href="https://github.com/csngh/project-cassandra" target="_blank" rel="noopener">View project <span class="vh">for Project Cassandra</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
       </div>
     </article>
+    <article class="card show show-wide flip reveal">
+      <div class="show-media"><div class="screen mid"><img src="assets/shots/imagetransform-lake.webp" alt="A mountain lake in ImageTransform: the original in summer on the left, the edited winter version on the right" width="1248" height="832" loading="lazy"><video data-src="assets/shots/imagetransform-lake.mp4" width="1248" height="832" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
+      <div class="show-copy">
+        <p class="tag">macOS &middot; 2026</p>
+        <h3><img class="logo" src="assets/logos/imagetransform.png" alt="" width="128" height="128" loading="lazy">ImageTransform</h3>
+        <p>Describe a change, and AI edits the photo without it ever leaving your Mac. Once set up, it works fully offline, and macOS itself blocks the AI from going online. There is no cloud, no account and no tracking, and edited photos carry no hidden data, such as where they were taken.</p>
+        <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#apple"/></svg>macOS</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#swift"/></svg>Swift</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>Local AI</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>Offline</span></div>
+        <a class="more" href="https://github.com/csngh/image-transform" target="_blank" rel="noopener">View repository <span class="vh">for ImageTransform</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+    </article>
     <article class="card show show-half reveal">
       <div class="show-media"><img class="shot" src="assets/shots/macguard-apps.webp" alt="The MacGuard window listing Notes, Mail and Photos as always locked" width="1100" height="689" loading="lazy"><video data-src="assets/shots/macguard-locks.mp4" width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
       <div class="show-copy">
@@ -235,12 +245,12 @@
         <a class="more" href="https://github.com/csngh/gallery-dl-app" target="_blank" rel="noopener">View repository <span class="vh">for Gallery DL App</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
       </div>
     </article>
-    <article class="card show show-wide flip reveal">
-      <div class="show-media"><div class="screen"><img src="assets/shots/bliss-home.webp" alt="Bliss Launcher home screen: a mountain at sunset behind a dock of apps" width="1280" height="720" loading="lazy"><video data-src="assets/shots/bliss-live.mp4?v=2" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
+    <article class="card show show-wide flip full reveal">
+      <div class="show-media"><div class="screen"><img src="assets/shots/bliss-home.webp?v=2" alt="Bliss Launcher home screen with a video wallpaper playing behind the clock, quick buttons and dock" width="1600" height="900" loading="lazy"><video data-src="assets/shots/bliss-live.mp4?v=3" width="1600" height="900" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
       <div class="show-copy">
         <p class="tag">Android TV &middot; 2026</p>
         <h3><img class="logo" src="assets/logos/bliss.png" alt="" width="128" height="128" loading="lazy">Bliss Launcher</h3>
-        <p>A calm home screen for projectors and Android TV, with a living wallpaper. It is made to be used from the couch with nothing but a remote, and is light enough to run on 1 GB of RAM.</p>
+        <p>Brings macOS-style video wallpaper to projectors and Android TV: your own videos play behind a calm home screen, and the icons fade away to leave only the picture and a large clock. The rest is made for a remote, with favourite apps in the dock, search for all the others, and Wi-Fi, Bluetooth and casting always at the top. Light enough for 1 GB of RAM.</p>
         <div class="chips"><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#kotlin"/></svg>Kotlin</span><span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#tv"/></svg>Android TV</span></div>
         <a class="more" href="https://github.com/csngh/bliss-tv-launcher" target="_blank" rel="noopener">View repository <span class="vh">for Bliss Launcher</span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
       </div>
@@ -429,7 +439,7 @@
   <a href="#top">Back to top &uarr;</a>
 </footer>
 
-<script src="motion.js?v=38"></script>
-<script src="main.js?v=38"></script>
+<script src="motion.js?v=40"></script>
+<script src="main.js?v=40"></script>
 </body>
 </html>
